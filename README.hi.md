@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check का शीर्ष चित्र: पैक की 11 आवश्यकताएँ और बोली .docx के अनुच्छेद एक मिलान-पैमाने से गुज़रते हैं और responded 2 / weak 3 / not-located 6 में बँटते हैं; तीसरा कार्ड कहता है «नहीं मिला ≠ नहीं लिखा», और 1 tier C प्रविष्टि blockedByPack के रूप में आगे जाती है।">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check का शीर्ष चित्र: पैक की 11 आवश्यकताएँ और बोली .docx के अनुच्छेद एक मिलान-पैमाने से गुज़रते हैं और responded 2 / weak 3 / not-located 6 में बँटते हैं; तीसरा कार्ड कहता है «नहीं मिला ≠ नहीं लिखा», और 1 tier C प्रविष्टि blockedByPack के रूप में आगे जाती है।">
 </picture>
 
 # dsh-bid-health-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-bid-health-check
 इनपुट ठीक दो हैं: आवश्यकता सूची `pack` (JSON, या `items` array वाला YAML) और बोली `file` (`.docx`)। अनुच्छेद `dsh-table-ingest` पढ़ता है; यह संस्करण बोली के अंदर की तालिकाएँ नहीं पढ़ता।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bid-health-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="संरचना: RequirementsPack चैनल और बोली-अनुच्छेद चैनल एक साझा सबस्ट्रिंग माप में मिलते हैं — 4 अक्षर से कम होने पर उद्धरण पर लौटना, 5 पर स्थान मिलना, बराबरी पर लंबा अनुच्छेद; शीर्षक, केवल-उद्धरण और अस्वीकृति-अनुच्छेद weak पर सीमित; tier C blockedByPack की ओर बाईपास।">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="संरचना: RequirementsPack चैनल और बोली-अनुच्छेद चैनल एक साझा सबस्ट्रिंग माप में मिलते हैं — 4 अक्षर से कम होने पर उद्धरण पर लौटना, 5 पर स्थान मिलना, बराबरी पर लंबा अनुच्छेद; शीर्षक, केवल-उद्धरण और अस्वीकृति-अनुच्छेद weak पर सीमित; tier C blockedByPack की ओर बाईपास।">
 </picture>
 
-![dsh-bid-health-check का असली टर्मिनल रन](docs/assets/dsh-bid-health-check-demo.gif)
+![dsh-bid-health-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

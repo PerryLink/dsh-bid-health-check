@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bid-health-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-bid-health-check-hero-zh-light.webp" width="100%" alt="dsh-bid-health-check 配图：要求清单的 11 条条目与投标文件 .docx 段落进入重合尺，落到「看起来有响应 2 / 响应可疑 3 / 定位不到 6」；第三张判定卡写明「定位不到 ≠ 没写」，另有 1 条 tier C 记为 blockedByPack。">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-zh-light.webp" width="100%" alt="dsh-bid-health-check 配图：要求清单的 11 条条目与投标文件 .docx 段落进入重合尺，落到「看起来有响应 2 / 响应可疑 3 / 定位不到 6」；第三张判定卡写明「定位不到 ≠ 没写」，另有 1 条 tier C 记为 blockedByPack。">
 </picture>
 
 # dsh-bid-health-check
@@ -38,7 +38,7 @@ dsh plugin --profile <name> add dsh-bid-health-check
 
 ## 它是什么
 
-![dsh-bid-health-check 真实终端运行](docs/assets/dsh-bid-health-check-demo.gif)
+![dsh-bid-health-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -49,8 +49,8 @@ dsh plugin --profile <name> add dsh-bid-health-check
 输入只有两样：要求清单 `pack`（JSON，或含 `items` 数组的 YAML）与投标文件 `file`（`.docx`）。段落的读取交给 `dsh-table-ingest`；本版不读取投标文件里的表格。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bid-health-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="结构图：RequirementsPack 通道与投标文件段落通道汇入同一条最长公共子串度量——不足 4 字回退原文、5 字定位、平局取更长段；标题式、仅原文、废标条款三类封顶 weak；tier C 旁路透传为 blockedByPack，不评投标人。">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="结构图：RequirementsPack 通道与投标文件段落通道汇入同一条最长公共子串度量——不足 4 字回退原文、5 字定位、平局取更长段；标题式、仅原文、废标条款三类封顶 weak；tier C 旁路透传为 blockedByPack，不评投标人。">
 </picture>
 
 ## 三步上手

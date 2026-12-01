@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check hero: the pack's 11 requirements and the bid .docx paragraphs meet one overlap ruler and land in responded 2 / weak 3 / not-located 6; the third verdict card says not located is not written, and 1 tier C item is passed through as blockedByPack.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check hero: the pack's 11 requirements and the bid .docx paragraphs meet one overlap ruler and land in responded 2 / weak 3 / not-located 6; the third verdict card says not located is not written, and 1 tier C item is passed through as blockedByPack.">
 </picture>
 
 # dsh-bid-health-check
@@ -45,11 +45,11 @@ The honest form of that question is much narrower than "is the bid complete": th
 There are exactly two inputs: the requirements list `pack` (JSON, or YAML with an `items` array) and the bid `file` (`.docx`). Paragraphs are read by `dsh-table-ingest`; tables inside the bid are not read by this version.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bid-health-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="Structure: the RequirementsPack channel and the bid-paragraph channel merge into one longest-common-substring measure — under 4 characters falls back to the quote, 5 locates, ties take the longer paragraph; heading, quote-only and reject-clause matches cap at weak; tier C bypasses to blockedByPack and is never graded.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="Structure: the RequirementsPack channel and the bid-paragraph channel merge into one longest-common-substring measure — under 4 characters falls back to the quote, 5 locates, ties take the longer paragraph; heading, quote-only and reject-clause matches cap at weak; tier C bypasses to blockedByPack and is never graded.">
 </picture>
 
-![dsh-bid-health-check: real terminal run](docs/assets/dsh-bid-health-check-demo.gif)
+![dsh-bid-health-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 

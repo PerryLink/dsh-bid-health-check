@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="Portada de dsh-bid-health-check: los 11 requisitos del pack y los párrafos de la oferta .docx pasan por una regla de coincidencia y caen en responded 2 / weak 3 / not-located 6; la tercera tarjeta aclara que «no localizado no es no escrito» y 1 elemento de la cola C se transmite como blockedByPack.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="Portada de dsh-bid-health-check: los 11 requisitos del pack y los párrafos de la oferta .docx pasan por una regla de coincidencia y caen en responded 2 / weak 3 / not-located 6; la tercera tarjeta aclara que «no localizado no es no escrito» y 1 elemento de la cola C se transmite como blockedByPack.">
 </picture>
 
 # dsh-bid-health-check
@@ -43,11 +43,11 @@ La forma honesta de esa pregunta es mucho más estrecha que «¿está completa l
 Hay exactamente dos entradas: la lista de requisitos `pack` (JSON, o YAML con un array `items`) y la oferta `file` (`.docx`). Los párrafos los lee `dsh-table-ingest`; esta versión no lee las tablas dentro de la oferta.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-bid-health-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="Estructura: el canal RequirementsPack y el canal de párrafos de la oferta confluyen en una medida de subcadena común: menos de 4 caracteres vuelve a la cita, 5 localiza y el empate toma el párrafo más largo; título, solo cita y cláusula de rechazo se topan en weak; la cola C se desvía a blockedByPack.">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="Estructura: el canal RequirementsPack y el canal de párrafos de la oferta confluyen en una medida de subcadena común: menos de 4 caracteres vuelve a la cita, 5 localiza y el empate toma el párrafo más largo; título, solo cita y cláusula de rechazo se topan en weak; la cola C se desvía a blockedByPack.">
 </picture>
 
-![dsh-bid-health-check: ejecución real de terminal](docs/assets/dsh-bid-health-check-demo.gif)
+![dsh-bid-health-check: ejecución real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-demo.gif)
 
 *Repetición animada de una ejecución real registrada en este repositorio.*
 
