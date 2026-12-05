@@ -7,13 +7,13 @@
 
 # dsh-bid-health-check
 
-当前版本 `0.1.6`。
+当前版本 `0.1.7`。
 
 **把投标文件逐条对回要求清单——哪些看起来有响应、哪些可疑、哪些定位不到，一次说清。**
 
 面向投标专员与标书编制人的纯本地核对工具：读一份 `RequirementsPack` 和一份 `.docx`，按词面重合给出三种状态；不判合规、不认定责任、不替代人工复核。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.1`（2026-11-22）。
+最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

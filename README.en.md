@@ -7,13 +7,13 @@
 
 # dsh-bid-health-check
 
-Current version `0.1.6`.
+Current version `0.1.7`.
 
 **Match a bid back to its requirements, item by item — what looks answered, what is weak, and what could not be located, in one pass.**
 
 A purely local checker for bid writers and proposal teams: it reads a `RequirementsPack` and a `.docx`, reports three word-level states, and makes no compliance, liability, or replacement-for-a-reviewer claim.
 
-Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.1` (2026-11-22).
+Last verified on DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
