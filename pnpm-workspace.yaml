@@ -7,6 +7,7 @@ allowBuilds:
   esbuild: true
 
 minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
   - '@deepseek-ai/dsh-agent@0.2.1-rc.2'
   - '@deepseek-ai/dsh-brand@0.2.1-rc.2'
   - '@deepseek-ai/dsh-fs@0.2.1-rc.2'
