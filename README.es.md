@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="Portada de dsh-bid-health-check: los 11 requisitos del pack y los párrafos de la oferta .docx pasan por una regla de coincidencia y caen en responded 2 / weak 3 / not-located 6; la tercera tarjeta aclara que «no localizado no es no escrito» y 1 elemento de la cola C se transmite como blockedByPack.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="Portada de dsh-bid-health-check: los 11 requisitos del pack y los párrafos de la oferta .docx pasan por una regla de coincidencia y caen en responded 2 / weak 3 / not-located 5; la tercera tarjeta aclara que «no localizado no es no escrito» y 1 elemento de la cola C se transmite como blockedByPack.">
 </picture>
 
 # dsh-bid-health-check
@@ -89,7 +89,7 @@ Hay exactamente dos entradas: la lista de requisitos `pack` (JSON, o YAML con un
    bid_health_check: quickstart OK — output matches expected/result.json
    ```
 
-   Resultado esperado de [`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json): 2 `responded`, 3 `weak`, 6 `not-located`, más 1 bloqueado por el pliego. Captura de la primera ejecución: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); registro: [`docs/assets/quickstart.log`](docs/assets/quickstart.log).
+   Resultado esperado de [`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json): 2 `responded`, 3 `weak`, 5 `not-located`, más 1 bloqueado por el pliego. Captura de la primera ejecución: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); registro: [`docs/assets/quickstart.log`](docs/assets/quickstart.log).
 
 **Desinstalar**: `dsh plugin --profile web remove dsh-bid-health-check` (o elimina la fila del patch del perfil).
 

@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check का शीर्ष चित्र: पैक की 11 आवश्यकताएँ और बोली .docx के अनुच्छेद एक मिलान-पैमाने से गुज़रते हैं और responded 2 / weak 3 / not-located 6 में बँटते हैं; तीसरा कार्ड कहता है «नहीं मिला ≠ नहीं लिखा», और 1 tier C प्रविष्टि blockedByPack के रूप में आगे जाती है।">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check का शीर्ष चित्र: पैक की 11 आवश्यकताएँ और बोली .docx के अनुच्छेद एक मिलान-पैमाने से गुज़रते हैं और responded 2 / weak 3 / not-located 5 में बँटते हैं; तीसरा कार्ड कहता है «नहीं मिला ≠ नहीं लिखा», और 1 tier C प्रविष्टि blockedByPack के रूप में आगे जाती है।">
 </picture>
 
 # dsh-bid-health-check
@@ -89,7 +89,7 @@ dsh plugin --profile <name> add dsh-bid-health-check
    bid_health_check: quickstart OK — output matches expected/result.json
    ```
 
-   [`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json) से अपेक्षित परिणाम: 2 `responded`, 3 `weak`, 6 `not-located`, और 1 टेंडर पक्ष से अवरुद्ध। पहली बार चलाने का स्क्रीनशॉट: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); रन लॉग: [`docs/assets/quickstart.log`](docs/assets/quickstart.log)।
+   [`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json) से अपेक्षित परिणाम: 2 `responded`, 3 `weak`, 5 `not-located`, और 1 टेंडर पक्ष से अवरुद्ध। पहली बार चलाने का स्क्रीनशॉट: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); रन लॉग: [`docs/assets/quickstart.log`](docs/assets/quickstart.log)।
 
 **अनइंस्टॉल**: `dsh plugin --profile web remove dsh-bid-health-check` (या प्रोफ़ाइल पैच से वह पंक्ति हटा दें)।
 

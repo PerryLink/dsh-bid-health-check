@@ -166,15 +166,31 @@ export function readPack(source: string): { id: string; requirements: PackRequir
   if (!Array.isArray(pack.items)) throw new BidHealthError('RequirementsPack 缺少 items 数组')
   if (pack.items.length === 0) throw new BidHealthError('RequirementsPack 的 items 为空；空清单会让任何投标文件都看起来什么都没答')
   const requirements: PackRequirement[] = pack.items.map((raw) => {
+    if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+      throw new BidHealthError('RequirementsPack 的 items 里有非对象条目')
+    }
     const item = raw as Record<string, unknown>
     const id = String(item.id ?? '')
     if (id === '') throw new BidHealthError('RequirementsPack 中有条目缺少 id')
+    for (const field of ['title', 'quote', 'category', 'tier'] as const) {
+      const value = item[field]
+      if (value !== undefined && typeof value !== 'string') {
+        throw new BidHealthError(`RequirementsPack 的条目 ${id} 的 ${field} 不是字符串`)
+      }
+    }
+    const title = String(item.title ?? '').trim()
+    const quote = String(item.quote ?? '').trim()
+    if (title === '' && quote === '') {
+      throw new BidHealthError(
+        `RequirementsPack 的条目 ${id} 既没有 title 也没有 quote；字段缺失或 pack 版本不匹配，拒绝用空条目给出「定位不到」`,
+      )
+    }
     return {
       id,
-      category: String(item.category ?? ''),
-      title: String(item.title ?? ''),
-      quote: String(item.quote ?? ''),
-      tier: String(item.tier ?? ''),
+      category: String(item.category ?? '').trim(),
+      title,
+      quote,
+      tier: String(item.tier ?? '').trim(),
     }
   })
   return { id: String(pack.generator?.plugin ?? 'unknown'), requirements }
@@ -229,7 +245,7 @@ export function check(requirements: PackRequirement[], paragraphs: string[]): He
         fromTitle = true
       }
     })
-    if (bestOverlap < 4) {
+    if (bestOverlap < 5) {
       // Fall back to the quote, but never above `weak`: sharing text with the clause
       // that contains the requirement is not evidence that the requirement is met.
       paragraphs.forEach((paragraph, index) => {
@@ -294,11 +310,17 @@ export function check(requirements: PackRequirement[], paragraphs: string[]): He
   const summary = {
     responded: items.filter((item) => item.health === 'responded').length,
     weak: items.filter((item) => item.health === 'weak').length,
-    notLocated: items.filter((item) => item.health === 'not-located').length,
+    notLocated: items.filter((item) => item.health === 'not-located' && item.tier !== 'C').length,
   }
   const blockedByPack = requirements.filter((requirement) => requirement.tier === 'C').length
   if (blockedByPack > 0) {
     warnings.push(`${blockedByPack} 条要求在采购文件侧就是 C 队列，本次无法核对；先补采购文件`)
+  }
+  const unknownTier = requirements.filter(
+    (requirement) => requirement.tier !== 'A' && requirement.tier !== 'B' && requirement.tier !== 'C',
+  ).length
+  if (unknownTier > 0) {
+    warnings.push(`${unknownTier} 条要求的 tier 不是 A/B/C；若来自新版 RequirementsPack，请先核对字段名`)
   }
   if (paragraphs.length === 0) warnings.push('投标文件没有读到任何段落；表格与扫描页不在本版覆盖范围内')
 

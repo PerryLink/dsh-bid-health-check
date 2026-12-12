@@ -41,7 +41,7 @@ export function renderMarkdown(result: HealthResult, packPath: string, bidPath: 
   lines.push('')
 
   for (const health of ['not-located', 'weak', 'responded'] as const) {
-    const items = result.items.filter((item) => item.health === health)
+    const items = result.items.filter((item) => item.health === health && item.tier !== 'C')
     if (items.length === 0) continue
     lines.push(`## ${HEALTH_LABEL[health]}（${items.length} 条）`)
     lines.push('')
@@ -51,6 +51,17 @@ export function renderMarkdown(result: HealthResult, packPath: string, bidPath: 
         lines.push(`  - 位置：第 ${item.paragraph} 段`)
         lines.push(`  - 原文：${item.evidence}`)
       }
+      lines.push(`  - 判定：${item.reason}`)
+    }
+    lines.push('')
+  }
+
+  const blocked = result.items.filter((item) => item.tier === 'C')
+  if (blocked.length > 0) {
+    lines.push(`## 因采购文件侧未解决而无法核对（${blocked.length} 条）`)
+    lines.push('')
+    for (const item of blocked) {
+      lines.push(`- **${item.id}** ${item.title}`)
       lines.push(`  - 判定：${item.reason}`)
     }
     lines.push('')

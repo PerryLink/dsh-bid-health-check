@@ -50,9 +50,30 @@ describe('pack reading', () => {
     const yaml = 'items:\n  - id: X-1\n    category: composition\n    title: 投标函\n    quote: 投标函\n    tier: A\n'
     expect(readPackYaml(yaml).requirements).toHaveLength(1)
   })
+
+  it('rejects an item with neither title nor quote instead of grading it as not-located', () => {
+    expect(() => readPack(JSON.stringify({ items: [{ id: 'X-1' }] }))).toThrow(/既没有 title 也没有 quote/)
+  })
 })
 
 describe('check', () => {
+  it('falls back to the quote when the title only shares four characters', () => {
+    const requirement = {
+      id: 'X-1',
+      category: 'composition',
+      title: '投标文件的组成',
+      quote: '投标文件由投标函、授权委托书、保证金凭证、已标价工程量清单组成。',
+      tier: 'A',
+    }
+    const paragraphs = [
+      '投标文件应当密封并加盖公章。',
+      '投标文件由投标函、授权委托书、保证金凭证、已标价工程量清单组成。',
+    ]
+    const item = check([requirement], paragraphs).items[0]
+    expect(item?.health).not.toBe('not-located')
+    expect(item?.evidence).toContain('授权委托书')
+  })
+
   it('marks queue-C requirements as blocked by the pack, not by the bid', () => {
     const blocked = result.items.filter((item) => item.tier === 'C')
     expect(blocked.length).toBeGreaterThan(0)
@@ -60,6 +81,16 @@ describe('check', () => {
       expect(item.reason).toContain('采购文件')
       expect(item.health).toBe('not-located')
     }
+  })
+
+  it('does not count queue-C requirements as not-located', () => {
+    const trulyNotLocated = result.items.filter(
+      (item) => item.health === 'not-located' && item.tier !== 'C',
+    ).length
+    expect(result.summary.notLocated).toBe(trulyNotLocated)
+    expect(result.items.filter((item) => item.health === 'not-located')).toHaveLength(
+      trulyNotLocated + result.blockedByPack,
+    )
   })
 
   it('never scores a rejection clause as responded', () => {
@@ -89,9 +120,9 @@ describe('check', () => {
     }
   })
 
-  it('counts the three states so they add up to the pack size', () => {
+  it('counts the three states plus blockedByPack so they add up to the pack size', () => {
     const { responded, weak, notLocated } = result.summary
-    expect(responded + weak + notLocated).toBe(result.requirements)
+    expect(responded + weak + notLocated + result.blockedByPack).toBe(result.requirements)
   })
 })
 
@@ -105,5 +136,16 @@ describe('report', () => {
   it('says it cannot read tables, scans or attachments', () => {
     const markdown = renderMarkdown(result, 'pack.json', 'bid.docx')
     expect(markdown).toContain('读不了表格、扫描件与附件')
+  })
+
+  it('lists queue-C items outside the not-located group', () => {
+    const markdown = renderMarkdown(result, 'pack.json', 'bid.docx')
+    expect(markdown).toContain(`## 定位不到（${result.summary.notLocated} 条）`)
+    expect(markdown).toContain(`## 因采购文件侧未解决而无法核对（${result.blockedByPack} 条）`)
+    const notLocatedSection = markdown.slice(
+      markdown.indexOf('## 定位不到'),
+      markdown.indexOf('## 因采购文件侧未解决'),
+    )
+    expect(notLocatedSection).not.toContain('TRQ-REJ-005')
   })
 })
