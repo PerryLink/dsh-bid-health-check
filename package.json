@@ -1,6 +1,6 @@
 {
   "name": "dsh-bid-health-check",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "读 RequirementsPack 与投标文件，报告哪些要求看起来有响应、哪些没有、哪些根本定位不到。",
   "type": "module",
   "main": "lib/index.mjs",
@@ -97,18 +97,18 @@
   },
   "packageManager": "pnpm@11.7.0",
   "peerDependencies": {
-    "@deepseek-ai/cordis": "^4.0.2",
+    "@deepseek-ai/cordis": "^4.0.2 || ~4.2.0-alpha.4",
     "@deepseek-ai/dsh-tools": ">=0.1.2-rc.1 <0.2.0 || >=0.2.0-0 <0.3.0 || >=0.2.3-0 <0.3.0-0",
-    "@deepseek-ai/schemastery": "^3.18.2"
+    "@deepseek-ai/schemastery": "^3.18.2 || ~3.20.0-alpha.4"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3",
-    "@deepseek-ai/dsh-package-manifest": "0.2.3-alpha.4",
-    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
-    "@deepseek-ai/schemastery": "3.20.0-alpha.3",
+    "@deepseek-ai/cordis": "4.2.0-alpha.4",
+    "@deepseek-ai/dsh-package-manifest": "0.3.0-alpha.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-alpha.1",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.4",
     "@types/node": "^22.20.1",
     "vitest": "^3.2.7",
-    "@deepseek-ai/dsh-working-directory": "0.2.3-alpha.4",
+    "@deepseek-ai/dsh-working-directory": "0.3.0-alpha.1",
     "tsdown": "^0.23.1",
     "typescript": "^5.9.3"
   },
