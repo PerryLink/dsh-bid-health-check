@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="Capa do dsh-bid-health-check: os 11 requisitos do pack e os parágrafos da proposta .docx passam por uma régua de coincidência e caem em responded 2 / weak 3 / not-located 6; o terceiro cartão diz «não localizado não é não escrito» e 1 item da fila C é repassado como blockedByPack.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="Capa do dsh-bid-health-check: os 11 requisitos do pack e os parágrafos da proposta .docx passam por uma régua de coincidência e caem em responded 2 / weak 3 / not-located 5; o terceiro cartão diz «não localizado não é não escrito» e 1 item da fila C é repassado como blockedByPack.">
 </picture>
 
 # dsh-bid-health-check
@@ -89,7 +89,7 @@ Há exatamente duas entradas: a lista de requisitos `pack` (JSON, ou YAML com um
    bid_health_check: quickstart OK — output matches expected/result.json
    ```
 
-   Resultado esperado de [`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json): 2 `responded`, 3 `weak`, 6 `not-located`, mais 1 bloqueado pelo edital. Captura da primeira execução: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); registro: [`docs/assets/quickstart.log`](docs/assets/quickstart.log).
+   Resultado esperado de [`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json): 2 `responded`, 3 `weak`, 5 `not-located`, mais 1 bloqueado pelo edital. Captura da primeira execução: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); registro: [`docs/assets/quickstart.log`](docs/assets/quickstart.log).
 
 **Desinstalar**: `dsh plugin --profile web remove dsh-bid-health-check` (ou remova a linha do patch do perfil).
 

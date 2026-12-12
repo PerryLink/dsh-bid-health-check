@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check hero: the pack's 11 requirements and the bid .docx paragraphs meet one overlap ruler and land in responded 2 / weak 3 / not-located 6; the third verdict card says not located is not written, and 1 tier C item is passed through as blockedByPack.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check hero: the pack's 11 requirements and the bid .docx paragraphs meet one overlap ruler and land in responded 2 / weak 3 / not-located 5; the third verdict card says not located is not written, and 1 tier C item is passed through as blockedByPack.">
 </picture>
 
 # dsh-bid-health-check
@@ -89,7 +89,7 @@ There are exactly two inputs: the requirements list `pack` (JSON, or YAML with a
    bid_health_check: quickstart OK — output matches expected/result.json
    ```
 
-   Expected result from [`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json): 2 `responded`, 3 `weak`, 6 `not-located`, plus 1 blocked on the tender side. First-run screenshot: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); run log: [`docs/assets/quickstart.log`](docs/assets/quickstart.log).
+   Expected result from [`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json): 2 `responded`, 3 `weak`, 5 `not-located`, plus 1 blocked on the tender side. First-run screenshot: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); run log: [`docs/assets/quickstart.log`](docs/assets/quickstart.log).
 
 **Uninstall**: `dsh plugin --profile web remove dsh-bid-health-check` (or remove the row from the profile patch).
 

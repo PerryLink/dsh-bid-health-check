@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-zh-light.webp" width="100%" alt="dsh-bid-health-check 配图：要求清单的 11 条条目与投标文件 .docx 段落进入重合尺，落到「看起来有响应 2 / 响应可疑 3 / 定位不到 6」；第三张判定卡写明「定位不到 ≠ 没写」，另有 1 条 tier C 记为 blockedByPack。">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-zh-light.webp" width="100%" alt="dsh-bid-health-check 配图：要求清单的 11 条条目与投标文件 .docx 段落进入重合尺，落到「看起来有响应 2 / 响应可疑 3 / 定位不到 5」；第三张判定卡写明「定位不到 ≠ 没写」，另有 1 条 tier C 记为 blockedByPack。">
 </picture>
 
 # dsh-bid-health-check
@@ -89,7 +89,7 @@ dsh plugin --profile <name> add dsh-bid-health-check
    bid_health_check: quickstart OK — output matches expected/result.json
    ```
 
-   样例的期望结果（[`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json)）：`responded` 2 条、`weak` 3 条、`not-located` 6 条，另有 1 条被采购文件侧阻塞。首次运行截图：[`docs/assets/quickstart.png`](docs/assets/quickstart.png)；运行日志：[`docs/assets/quickstart.log`](docs/assets/quickstart.log)。
+   样例的期望结果（[`samples/quickstart/expected/result.json`](samples/quickstart/expected/result.json)）：`responded` 2 条、`weak` 3 条、`not-located` 5 条，另有 1 条被采购文件侧阻塞。首次运行截图：[`docs/assets/quickstart.png`](docs/assets/quickstart.png)；运行日志：[`docs/assets/quickstart.log`](docs/assets/quickstart.log)。
 
 **卸载**：`dsh plugin --profile web remove dsh-bid-health-check`（或从 profile patch 删掉该行）。
 
