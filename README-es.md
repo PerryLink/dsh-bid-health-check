@@ -8,11 +8,11 @@
 
 # dsh-bid-health-check
 
+Versión actual `0.1.12`.
+
 **Contrasta una oferta con su lista de requisitos, uno por uno: qué parece respondido, qué es débil y qué no se pudo localizar.**
 
 Un verificador puramente local para redactores de ofertas: lee un `RequirementsPack` y un `.docx`, informa tres estados a nivel de texto y no emite juicios de cumplimiento, responsabilidad ni sustituye la revisión humana.
-
-Última verificación: DeepSeek Harness.
 
 Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 

@@ -8,11 +8,11 @@
 
 # dsh-bid-health-check
 
+Versão atual `0.1.12`.
+
 **Confronte uma proposta com a lista de requisitos, item a item: o que parece respondido, o que é fraco e o que não pôde ser localizado.**
 
 Um verificador puramente local para redatores de propostas: lê um `RequirementsPack` e um `.docx`, informa três estados no nível do texto e não emite juízo de conformidade, responsabilidade ou substituição da revisão humana.
-
-Última verificação: DeepSeek Harness.
 
 Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
