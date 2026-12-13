@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check hero: the pack's 11 requirements and the bid .docx paragraphs meet one overlap ruler and land in responded 2 / weak 3 / not-located 5; the third verdict card says not located is not written, and 1 tier C item is passed through as blockedByPack.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png" width="100%" alt="dsh-bid-health-check real tool-result card: the bid_health_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and real output">
 </picture>
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the DeepSeek Harness Web UI rendering of the <code>bid_health_check</code> tool result — the session is a fixture built from this plugin's genuine tool output and loaded by the host, not a mockup.</sub>
 
 # dsh-bid-health-check
 
-Current version `0.1.11`.
+Current version `0.1.12`.
 
 **Match a bid back to its requirements, item by item — what looks answered, what is weak, and what could not be located, in one pass.**
 
@@ -260,7 +261,7 @@ pnpm pack
 
 The build output is `lib/` (`tsdown`); `prepublishOnly` re-runs typecheck, tests, build, the self-contained gate, the lockfile check, and the README gate. The shared kit is synced with `node ../scripts/sync-shared.mjs dsh-bid-health-check`.
 
-README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): the opening hero (Pillow bitmaps, zh/en x light/dark) and the semantic structure figure (hand-written SVG, light/dark), all safe to re-run.
+README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): the opening hero (Pillow bitmaps, zh/en x light/dark) and the semantic structure figure (hand-written SVG, light/dark), all safe to re-run. The README hero is now a real tool-result-card screenshot, `docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png`, captured with Playwright from the DSH dsh-v0.3.0-rc.1 Web UI rendering a fixture session built from the tool's real output (2026-12-13); the programmatically generated older hero banners, flow diagrams and demo images stay in `docs/assets/` for external links.
 
 | Path | Role |
 |---|---|

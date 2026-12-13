@@ -1,13 +1,14 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-zh-light.webp" width="100%" alt="dsh-bid-health-check 配图：要求清单的 11 条条目与投标文件 .docx 段落进入重合尺，落到「看起来有响应 2 / 响应可疑 3 / 定位不到 5」；第三张判定卡写明「定位不到 ≠ 没写」，另有 1 条 tier C 记为 blockedByPack。">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png" width="100%" alt="dsh-bid-health-check 真实工具结果卡片：DeepSeek Harness Web UI 中 bid_health_check 工具调用展开后的输入参数与真实输出">
 </picture>
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：DeepSeek Harness Web UI 对 <code>bid_health_check</code> 工具结果的真实渲染——会话由本插件的真实工具输出构造为 fixture，再由宿主读取与渲染，不是示意图。</sub>
 
 # dsh-bid-health-check
 
-当前版本 `0.1.11`。
+当前版本 `0.1.12`。
 
 **把投标文件逐条对回要求清单——哪些看起来有响应、哪些可疑、哪些定位不到，一次说清。**
 
@@ -260,7 +261,7 @@ pnpm pack
 
 构建产物是 `lib/`（`tsdown`）；发布前 `prepublishOnly` 会重跑 typecheck、测试、build、自包含校验、锁文件与 README 门禁。共享 kit 用 `node ../scripts/sync-shared.mjs dsh-bid-health-check` 同步。
 
-配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：开头 hero（Pillow 位图，中英 × 浅深四版）与语义结构图（手写 SVG，浅色/深色），可重复执行。
+配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：开头 hero（Pillow 位图，中英 × 浅深四版）与语义结构图（手写 SVG，浅色/深色），可重复执行。hero 已换成真实工具结果卡片截图 `docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png`（DSH dsh-v0.3.0-rc.1 Web UI 对真实工具输出的渲染）；程序化生成的旧 hero 横幅、流程图与演示图仍保留在 `docs/assets/` 供外链。
 
 | 路径 | 作用 |
 |---|---|

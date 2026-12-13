@@ -16,5 +16,46 @@
     "gifSeconds": 4
   },
   "illustrative": true,
-  "illustrativeNote": "Images are illustrative mockups rendered from real command output, not screenshots."
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T11:59:28.211Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-bid-health-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-d/toolview-bid-health-20261213/session.v4.jsonl",
+      "tool": "bid_health_check",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-d/spec-dsh-bid-health-check.json",
+      "session_builder": "00-live/fleet-2026-12-13/assets/toolview-capture/make-session.mjs (validates every artifact through the shipped v4 reader restoreReleasedV4Artifact, then writes session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-d/scripts/capture-real-v2.mjs <token-url-file> toolview-bid-health-20261213 bid_health_check docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"bid_health_check\"]",
+        "card_state_ok": "[data-tool=\"bid_health_check\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"bid_health_check\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"bid_health_check\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"bid_health_check\" and the absolute pack.json / bid-sample.docx sample paths",
+        "output section is the tool's real render() text, starting with \"# 投标文件体检\"",
+        "output contains \"条目：11 条\" and \"结果：看起来有响应 2 · 响应可疑 3 · 定位不到 5\"",
+        "output contains \"因采购文件侧未解决而无法核对：1 条\"",
+        "output contains the boundary statement \"「定位不到」不等于「没写」\" and the TRQ-REJ-003 finding",
+        "zero page errors; viewport 1440x900"
+      ],
+      "image_sha256": "d1d2bc1c25308268092d6a5e5645c03cc623d4e7cfa258178027baaf6c677f15",
+      "image_bytes": 116722,
+      "alt": "dsh-bid-health-check real tool-result card: the bid_health_check call expanded in the DeepSeek Harness Web UI, showing its input arguments (pack, file) and the genuine response-location report",
+      "caption": "Real screenshot: the DSH dsh-v0.3.0-rc.1 Web UI rendering the bid_health_check tool result from a fixture session built with the tool’s real output on the quickstart RequirementPack + bid-sample.docx — 11 requirements: 2 looked responded, 3 weak, 5 not located, and 1 blocked by the pack. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png"
 }

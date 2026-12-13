@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="Portada de dsh-bid-health-check: los 11 requisitos del pack y los párrafos de la oferta .docx pasan por una regla de coincidencia y caen en responded 2 / weak 3 / not-located 5; la tercera tarjeta aclara que «no localizado no es no escrito» y 1 elemento de la cola C se transmite como blockedByPack.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png" width="100%" alt="dsh-bid-health-check tarjeta real de resultado de herramienta: la llamada a bid_health_check desplegada en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y su salida real">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): la interfaz web de DeepSeek Harness mostrando el resultado real de la herramienta <code>bid_health_check</code>; la sesión es un fixture construido con la salida genuina de este plugin y cargado por el host, no una maqueta.</sub>
 
 # dsh-bid-health-check
 
@@ -260,7 +261,7 @@ pnpm pack
 
 La salida de construcción es `lib/` (`tsdown`); `prepublishOnly` vuelve a ejecutar typecheck, tests, build, la puerta de autocontención, la del lockfile y la de README. El kit compartido se sincroniza con `node ../scripts/sync-shared.mjs dsh-bid-health-check`.
 
-Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): la portada (mapas de bits Pillow, zh/en x claro/oscuro) y la figura de estructura (SVG escrito a mano, claro/oscuro), todo reproducible.
+Las imágenes del README las genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): la portada (mapas de bits Pillow, zh/en x claro/oscuro) y la figura de estructura (SVG escrito a mano, claro/oscuro), todo reproducible. La cabecera del README es ahora una captura real de la tarjeta de resultado de la herramienta, `docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png`, tomada con Playwright de la interfaz web de DSH dsh-v0.3.0-rc.1 renderizando una sesión fixture construida con la salida real de la herramienta (2026-12-13); las antiguas portadas, los diagramas de flujo y las demos generados programáticamente se conservan en `docs/assets/` para enlaces externos.
 
 | Ruta | Función |
 |---|---|

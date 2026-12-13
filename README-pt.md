@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="Capa do dsh-bid-health-check: os 11 requisitos do pack e os parágrafos da proposta .docx passam por uma régua de coincidência e caem em responded 2 / weak 3 / not-located 5; o terceiro cartão diz «não localizado não é não escrito» e 1 item da fila C é repassado como blockedByPack.">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png" width="100%" alt="dsh-bid-health-check cartão real de resultado de ferramenta: a chamada bid_health_check expandida na interface web do DeepSeek Harness, com os argumentos de entrada e a saída real">
 </picture>
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): a interface web do DeepSeek Harness exibindo o resultado real da ferramenta <code>bid_health_check</code>; a sessão é um fixture criado a partir da saída genuína deste plugin e carregado pelo host, não uma maquete.</sub>
 
 # dsh-bid-health-check
 
@@ -260,7 +261,7 @@ pnpm pack
 
 A saída de build é `lib/` (`tsdown`); o `prepublishOnly` reexecuta typecheck, testes, build, a porta de autossuficiência, a do lockfile e a de README. O kit compartilhado é sincronizado com `node ../scripts/sync-shared.mjs dsh-bid-health-check`.
 
-As imagens do README são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): a capa (bitmaps Pillow, zh/en x claro/escuro) e a figura de estrutura (SVG escrito à mão, claro/escuro), tudo reproduzível.
+As imagens do README são geradas por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): a capa (bitmaps Pillow, zh/en x claro/escuro) e a figura de estrutura (SVG escrito à mão, claro/escuro), tudo reproduzível. O hero do README agora é uma captura real do cartão de resultado da ferramenta, `docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png`, obtida com Playwright a partir da interface web do DSH dsh-v0.3.0-rc.1 renderizando uma sessão fixture criada com a saída real da ferramenta (2026-12-13); as antigas capas, os diagramas de fluxo e as demos gerados por programa continuam em `docs/assets/` para links externos.
 
 | Caminho | Papel |
 |---|---|

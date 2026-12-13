@@ -12,5 +12,37 @@
     "alt": "Animated dsh-bid-health-check terminal session",
     "caption": "Illustrative mockup: The same `pnpm test` run — 18/18 tests passed — assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-bid-health-check real tool-result card: the bid_health_check call expanded in the DeepSeek Harness Web UI, showing its input arguments (pack, file) and the genuine response-location report",
+    "caption": "Real screenshot: the DSH dsh-v0.3.0-rc.1 Web UI rendering the bid_health_check tool result from a fixture session built with the tool’s real output on the quickstart RequirementPack + bid-sample.docx — 11 requirements: 2 looked responded, 3 weak, 5 not located, and 1 blocked by the pack. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T11:59:28.211Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-d/toolview-bid-health-20261213/session.v4.jsonl",
+    "session_id": "toolview-bid-health-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-d/scripts/capture-real-v2.mjs <token-url-file> toolview-bid-health-20261213 bid_health_check docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"bid_health_check\"]",
+      "card_state_ok": "[data-tool=\"bid_health_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"bid_health_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call; the capture targets its single [data-tool=\"bid_health_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"bid_health_check\" and the absolute pack.json / bid-sample.docx sample paths",
+      "output section is the tool's real render() text, starting with \"# 投标文件体检\"",
+      "output contains \"条目：11 条\" and \"结果：看起来有响应 2 · 响应可疑 3 · 定位不到 5\"",
+      "output contains \"因采购文件侧未解决而无法核对：1 条\"",
+      "output contains the boundary statement \"「定位不到」不等于「没写」\" and the TRQ-REJ-003 finding",
+      "zero page errors; viewport 1440x900"
+    ],
+    "image_sha256": "d1d2bc1c25308268092d6a5e5645c03cc623d4e7cfa258178027baaf6c677f15",
+    "image_bytes": 116722
   }
 ]

@@ -1,9 +1,10 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-hero-en-light.webp" width="100%" alt="dsh-bid-health-check का शीर्ष चित्र: पैक की 11 आवश्यकताएँ और बोली .docx के अनुच्छेद एक मिलान-पैमाने से गुज़रते हैं और responded 2 / weak 3 / not-located 5 में बँटते हैं; तीसरा कार्ड कहता है «नहीं मिला ≠ नहीं लिखा», और 1 tier C प्रविष्टि blockedByPack के रूप में आगे जाती है।">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png" width="100%" alt="dsh-bid-health-check वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में bid_health_check कॉल का विस्तारित रूप, इनपुट आर्ग्युमेंट और वास्तविक आउटपुट">
 </picture>
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): DeepSeek Harness Web UI में <code>bid_health_check</code> टूल-परिणाम का वास्तविक रेंडर — सत्र इस प्लगइन के असली टूल-आउटपुट से बने fixture से बनाया गया है और होस्ट द्वारा पढ़ा गया है, यह मॉकअप नहीं है।</sub>
 
 # dsh-bid-health-check
 
@@ -260,7 +261,7 @@ pnpm pack
 
 बिल्ड आउटपुट `lib/` (`tsdown`) है; `prepublishOnly` typecheck, टेस्ट, build, स्व-निहित गेट, lockfile और README गेट दोबारा चलाता है। साझा kit `node ../scripts/sync-shared.mjs dsh-bid-health-check` से सिंक होता है।
 
-README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) बनाता है: शीर्ष hero (Pillow बिटमैप, zh/en x हल्का/गहरा) और संरचना चित्र (हस्तलिखित SVG, हल्का/गहरा), दोबारा चलाना सुरक्षित है।
+README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) बनाता है: शीर्ष hero (Pillow बिटमैप, zh/en x हल्का/गहरा) और संरचना चित्र (हस्तलिखित SVG, हल्का/गहरा), दोबारा चलाना सुरक्षित है। README का hero अब वास्तविक टूल-परिणाम कार्ड स्क्रीनशॉट है — `docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png`, जिसे DSH dsh-v0.3.0-rc.1 Web UI द्वारा टूल के असली आउटपुट से बने fixture सत्र को रेंडर करते हुए Playwright से लिया गया (2026-12-13); प्रोग्रामेटिक रूप से बनाए पुराने hero बैनर, फ़्लो आरेख और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 | पथ | भूमिका |
 |---|---|
