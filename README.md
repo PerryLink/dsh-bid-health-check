@@ -7,7 +7,7 @@
 
 # dsh-bid-health-check
 
-当前版本 `0.1.10`。
+当前版本 `0.1.11`。
 
 **把投标文件逐条对回要求清单——哪些看起来有响应、哪些可疑、哪些定位不到，一次说清。**
 
@@ -38,9 +38,9 @@ dsh plugin --profile <name> add dsh-bid-health-check
 
 ## 它是什么
 
-![dsh-bid-health-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-demo.gif)
+![dsh-bid-health-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-bid-health-check` 读一份 `RequirementsPack`（由 `dsh-tender-requirements` 生成）和一份投标文件 `.docx`，逐条报告哪里看起来有响应、哪里匹配偏弱、哪里完全定位不到。
 

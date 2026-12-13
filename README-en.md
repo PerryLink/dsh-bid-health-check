@@ -7,7 +7,7 @@
 
 # dsh-bid-health-check
 
-Current version `0.1.10`.
+Current version `0.1.11`.
 
 **Match a bid back to its requirements, item by item — what looks answered, what is weak, and what could not be located, in one pass.**
 
@@ -49,9 +49,9 @@ There are exactly two inputs: the requirements list `pack` (JSON, or YAML with a
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-flow-v5-light.svg" width="100%" alt="Structure: the RequirementsPack channel and the bid-paragraph channel merge into one longest-common-substring measure — under 4 characters falls back to the quote, 5 locates, ties take the longer paragraph; heading, quote-only and reject-clause matches cap at weak; tier C bypasses to blockedByPack and is never graded.">
 </picture>
 
-![dsh-bid-health-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-demo.gif)
+![dsh-bid-health-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-bid-health-check/main/docs/assets/dsh-bid-health-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ## Three-step setup
 
