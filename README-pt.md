@@ -8,7 +8,7 @@
 
 # dsh-bid-health-check
 
-Versão atual `0.1.12`.
+Versão atual `0.1.13`.
 
 **Confronte uma proposta com a lista de requisitos, item a item: o que parece respondido, o que é fraco e o que não pôde ser localizado.**
 
