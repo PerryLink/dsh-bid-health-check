@@ -69,6 +69,8 @@ export interface Ruleset {
   /** Plugin that owns this pack. */
   plugin: string
   rules: Rule[]
+  /** Rules that need more than one input table (e.g. a cross-table join). */
+  crossRules?: Rule[]
   /** Rule ids whose checks are declared but disabled in this version. */
   disabled: string[]
 }

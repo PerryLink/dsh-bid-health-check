@@ -40,9 +40,20 @@ export function numberOf(raw: string | undefined): number | undefined {
   const normalised = raw
     .replace(/[\uff10-\uff19]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xfee0))
     .replace(/[,\s\u3000]/g, '')
-  const match = /-?\d+(?:\.\d+)?/.exec(normalised)
+  const match = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/.exec(normalised)
   if (match === null) return undefined
-  const value = Number(match[0])
+  let numeric = match[0]
+  let rest = normalised.slice(match[0].length)
+  // Chinese engineering exports write powers as 1.2×10-3 (or 1.2x10^-3).
+  const power = /^[×xX*]10\^?([+-]?\d+)/.exec(rest)
+  if (power !== null) {
+    numeric = `${numeric}e${power[1] ?? ''}`
+    rest = rest.slice(power[0].length)
+  }
+  // A trailing unit or percent sign is allowed, but extra digits are not:
+  // "1200万元" / "50%" are numbers; "2026-03-15" / "见附件3" are not.
+  if (/\d/.test(rest)) return undefined
+  const value = Number(numeric)
   return Number.isFinite(value) ? value : undefined
 }
 

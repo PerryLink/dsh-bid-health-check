@@ -7,7 +7,7 @@
  */
 
 import { canonicalJson } from './shared/report.ts'
-import { DISCLAIMER } from './shared/wording.ts'
+import { assertReportWording, DISCLAIMER } from './shared/wording.ts'
 import type { Issue, Report, Severity } from './shared/report.ts'
 
 const SEVERITY_ORDER: readonly Severity[] = ['error', 'warn', 'info']
@@ -84,6 +84,17 @@ export function buildView(report: Report): ReportView {
   lines.push('---')
   lines.push('')
   lines.push(DISCLAIMER)
+
+  // Guard plugin-authored wording only. `target` and `issue.found` carry user
+  // material and can legitimately contain a word in the forbidden lexicon.
+  const auditText = [
+    report.plugin,
+    report.rulesetVersion,
+    ...report.issues.flatMap((issue) => [issue.ruleId, issue.expected, issue.fix ?? '', issue.basis]),
+    ...report.skipped.flatMap((entry) => [entry.rule, entry.reason]),
+    DISCLAIMER,
+  ].join('\n')
+  assertReportWording(auditText)
 
   return {
     plugin: report.plugin,

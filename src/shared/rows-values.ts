@@ -65,25 +65,32 @@ export function numberCheck(ctx: CheckContext): void {
 /** `unique` — no two rows may share the same value, ignoring whitespace. */
 export function uniqueCheck(ctx: CheckContext): void {
   const field = str(ctx.params, 'field')
+  const secondaryField = str(ctx.params, 'secondaryField')
   if (field === '') {
     ctx.skip('规则库未配置 field，本条不执行')
     return
   }
-  const seen = new Map<string, Row>()
+  const seen = new Map<string, { row: Row; value: string; secondary: string }>()
   let considered = 0
   for (const row of ctx.input.rows) {
     const value = (valueOf(ctx.input, row, field) ?? '').replace(/[\s\u3000]/g, '')
     if (value === '') continue
+    const secondary =
+      secondaryField === '' ? '' : (valueOf(ctx.input, row, secondaryField) ?? '').replace(/[\s\u3000]/g, '')
     considered += 1
-    const first = seen.get(value)
+    const key = secondaryField === '' ? value : `${value}\u0000${secondary}`
+    const first = seen.get(key)
     if (first === undefined) {
-      seen.set(value, row)
+      seen.set(key, { row, value, secondary })
       continue
     }
+    const scope = secondaryField === '' ? `「${field}」` : `「${field}」+「${secondaryField}」`
     ctx.add(
       locatorOf(row.row, field),
-      `第 ${row.row} 行「${field}」的值「${valueOf(ctx.input, row, field)}」与第 ${first.row} 行重复`,
-      `「${field}」在材料内应唯一`,
+      secondaryField === ''
+        ? `第 ${row.row} 行「${field}」的值「${valueOf(ctx.input, row, field)}」与第 ${first.row.row} 行重复`
+        : `第 ${row.row} 行「${field}」为「${valueOf(ctx.input, row, field)}」、「${secondaryField}」为「${valueOf(ctx.input, row, secondaryField)}」，与第 ${first.row.row} 行重复`,
+      `${scope}在材料内应唯一`,
       str(ctx.params, 'fix', '核对是否重复登记或抄错；本条只核对唯一性'),
     )
   }

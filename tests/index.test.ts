@@ -54,6 +54,15 @@ describe('pack reading', () => {
   it('rejects an item with neither title nor quote instead of grading it as not-located', () => {
     expect(() => readPack(JSON.stringify({ items: [{ id: 'X-1' }] }))).toThrow(/既没有 title 也没有 quote/)
   })
+
+  it('rejects non-object roots without throwing a raw TypeError', () => {
+    for (const source of ['null', 'true', '[1]']) {
+      expect(() => readPack(source)).toThrow(BidHealthError)
+    }
+    for (const source of ['', 'null', '- 1']) {
+      expect(() => readPackYaml(source)).toThrow(BidHealthError)
+    }
+  })
 })
 
 describe('check', () => {
@@ -72,6 +81,20 @@ describe('check', () => {
     const item = check([requirement], paragraphs).items[0]
     expect(item?.health).not.toBe('not-located')
     expect(item?.evidence).toContain('授权委托书')
+  })
+
+  it('caps a quote-only match at weak even when it is exactly five characters', () => {
+    const requirement = {
+      id: 'X-1',
+      category: 'composition',
+      title: '无关标题',
+      quote: '应当提交投标保证金',
+      tier: 'A',
+    }
+    const paragraphs = ['我方已经按照要求缴纳了投标保证金并且附上了回单扫描件']
+    const item = check([requirement], paragraphs).items[0]
+    expect(item?.health).toBe('weak')
+    expect(item?.reason).toContain('不在标题上')
   })
 
   it('marks queue-C requirements as blocked by the pack, not by the bid', () => {

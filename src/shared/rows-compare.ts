@@ -59,7 +59,7 @@ export function thresholdCompare(ctx: CheckContext): void {
       ctx.add(
         locatorOf(row.row, verdictField),
         `第 ${row.row} 行「${verdictField}」的值为「${verdict}」，不在配置的判定取值内`,
-        `「${verdictField}」应为 ${overValues.join(' / ')}（超标）或 ${atMostValues.join(' / ')}（未超标）之一`,
+        `「${verdictField}」应为 ${overValues.map((value) => `「${value}」`).join(' / ')}（超标）或 ${atMostValues.map((value) => `「${value}」`).join(' / ')}（未超标）之一`,
         '补齐 overValues 或 atMostValues，或修正该栏；本条只核对取值是否在册',
       )
       continue
@@ -77,8 +77,23 @@ export function thresholdCompare(ctx: CheckContext): void {
   }
 }
 
+/** Add calendar months to a YYYY-MM-DD date, clamping to the month's last day. */
+function addCalendarMonths(date: string, months: number): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
+  if (match === null) return date
+  const year = Number.parseInt(match[1] as string, 10)
+  const month = Number.parseInt(match[2] as string, 10)
+  const day = Number.parseInt(match[3] as string, 10)
+  const total = year * 12 + (month - 1) + months
+  const targetYear = Math.floor(total / 12)
+  const targetMonth = (total % 12 + 12) % 12 + 1
+  const lastDay = new Date(Date.UTC(targetYear, targetMonth, 0)).getUTCDate()
+  const pad = (value: number, width = 2): string => String(value).padStart(width, '0')
+  return `${pad(targetYear, 4)}-${pad(targetMonth)}-${pad(Math.min(day, lastDay))}`
+}
+
 /**
- * `dateGap` — a later date must be at least N days after an earlier one.
+ * `dateGap` — a later date must be at least N days (or calendar months/years) after an earlier one.
  *
  * Built for a waiting period between two events the register already records: an
  * application date and a harvest date with a withdrawal period between them. The N comes
@@ -89,15 +104,22 @@ export function dateGap(ctx: CheckContext): void {
   const laterField = str(ctx.params, 'laterField')
   const minDaysField = str(ctx.params, 'minDaysField')
   const minDaysLiteral = optionalNumber(ctx.params, 'minDays')
-  if (earlierField === '' || laterField === '' || (minDaysField === '' && minDaysLiteral === undefined)) {
-    ctx.skip('规则库未配置 earlierField、laterField 与 minDays/minDaysField，本条不执行')
+  const minMonthsLiteral = optionalNumber(ctx.params, 'minMonths')
+  const minYearsLiteral = optionalNumber(ctx.params, 'minYears')
+  const usesDays = minDaysField !== '' || minDaysLiteral !== undefined
+  const calendarMonths =
+    minMonthsLiteral !== undefined || minYearsLiteral !== undefined
+      ? (minYearsLiteral ?? 0) * 12 + (minMonthsLiteral ?? 0)
+      : undefined
+  if (earlierField === '' || laterField === '' || (!usesDays && (calendarMonths === undefined || calendarMonths <= 0))) {
+    ctx.skip('规则库未配置 earlierField、laterField 与 minDays/minDaysField/minMonths/minYears，本条不执行')
     return
   }
   const usable = ctx.input.rows.filter(
     (row) =>
       filled(valueOf(ctx.input, row, earlierField)) &&
       filled(valueOf(ctx.input, row, laterField)) &&
-      (minDaysField === '' || filled(valueOf(ctx.input, row, minDaysField))),
+      (!usesDays || minDaysField === '' || filled(valueOf(ctx.input, row, minDaysField))),
   )
   if (usable.length === 0) {
     ctx.skip(
@@ -109,19 +131,39 @@ export function dateGap(ctx: CheckContext): void {
   for (const row of usable) {
     const earlier = parseWallClock(valueOf(ctx.input, row, earlierField) ?? '')
     const later = parseWallClock(valueOf(ctx.input, row, laterField) ?? '')
-    const required = minDaysField === '' ? minDaysLiteral : numberOf(valueOf(ctx.input, row, minDaysField))
-    if (earlier === undefined || later === undefined || required === undefined) {
+    const required = usesDays
+      ? minDaysField === ''
+        ? minDaysLiteral
+        : numberOf(valueOf(ctx.input, row, minDaysField))
+      : undefined
+    if (earlier === undefined || later === undefined || (usesDays && required === undefined)) {
       ctx.add(
         locatorOf(row.row, laterField),
         `第 ${row.row} 行的「${earlierField}」「${laterField}」或「${minDaysField}」中有无法解析的值`,
-        '两个日期应可解析，间隔天数应为数值',
+        '两个日期应可解析，间隔要求应为数值',
         '核对填写形式；本条只做日期间隔核对',
       )
       continue
     }
     checked += 1
+    if (!usesDays) {
+      const months = calendarMonths ?? 0
+      const minDate = addCalendarMonths(earlier.date, months)
+      if (later.date >= minDate) continue
+      const parts: string[] = []
+      if (minYearsLiteral !== undefined && minYearsLiteral !== 0) parts.push(`${minYearsLiteral} 年`)
+      if (minMonthsLiteral !== undefined && minMonthsLiteral !== 0) parts.push(`${minMonthsLiteral} 个月`)
+      const period = parts.length > 0 ? parts.join(' ') : `${months} 个月`
+      ctx.add(
+        locatorOf(row.row, laterField),
+        `第 ${row.row} 行「${laterField}」为 ${later.date}，早于「${earlierField}」${earlier.date} 加 ${period} 后的 ${minDate}`,
+        `「${laterField}」应不早于「${earlierField}」之后 ${period}`,
+        str(ctx.params, 'fix', '核对起止日期的填写；本条只做日期间隔核对'),
+      )
+      continue
+    }
     const gap = diffMinutes(earlier, later) / 1440
-    if (gap + 1e-9 >= required) continue
+    if (gap + 1e-9 >= (required as number)) continue
     ctx.add(
       locatorOf(row.row, laterField),
       `第 ${row.row} 行「${laterField}」为 ${later.date}，距「${earlierField}」${earlier.date} 只有 ${Number(gap.toFixed(4))} 天，少于${minDaysField === '' ? '配置的' : `「${minDaysField}」的`} ${required} 天`,

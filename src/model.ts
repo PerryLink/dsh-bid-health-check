@@ -162,6 +162,9 @@ export function readPack(source: string): { id: string; requirements: PackRequir
   } catch (error) {
     throw new BidHealthError(`RequirementsPack 不是合法 JSON：${error instanceof Error ? error.message : String(error)}`)
   }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    throw new BidHealthError('RequirementsPack 的根节点必须是对象')
+  }
   const pack = parsed as { generator?: { plugin?: string }; items?: unknown[] }
   if (!Array.isArray(pack.items)) throw new BidHealthError('RequirementsPack 缺少 items 数组')
   if (pack.items.length === 0) throw new BidHealthError('RequirementsPack 的 items 为空；空清单会让任何投标文件都看起来什么都没答')
@@ -262,7 +265,7 @@ export function check(requirements: PackRequirement[], paragraphs: string[]): He
     const best = bestOverlap >= 5
       ? { paragraph: bestParagraph + 1, text: bestText, term: `${bestOverlap} 字重合` }
       : undefined
-    const weakFromQuote = bestOverlap >= 6 && !fromTitle
+    const weakFromQuote = !fromTitle
 
     if (best === undefined) {
       items.push({
@@ -329,8 +332,13 @@ export function check(requirements: PackRequirement[], paragraphs: string[]): He
 
 /** Parse a YAML pack as a fallback for callers that pass the textual form. */
 export function readPackYaml(source: string): { id: string; requirements: PackRequirement[] } {
-  const parsed = parseYaml(source) as { items?: unknown[] } | undefined
-  if (parsed === undefined || !Array.isArray(parsed.items)) {
+  let parsed: { items?: unknown[] } | null | undefined
+  try {
+    parsed = parseYaml(source) as { items?: unknown[] } | null | undefined
+  } catch (error) {
+    throw new BidHealthError(`YAML 无法解析：${error instanceof Error ? error.message : String(error)}`)
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed) || !Array.isArray(parsed.items)) {
     throw new BidHealthError('这不是 RequirementsPack；需要 JSON（或含 items 数组的 YAML）')
   }
   return readPack(JSON.stringify(parsed))

@@ -6,6 +6,26 @@ import { diffDays, parseWallClock } from './datetime.ts'
 import { columnExists, locatorOf, optionalNumber, str, valueOf } from './rows-helpers.ts'
 import type { CheckContext } from './rows-helpers.ts'
 
+/**
+ * The local calendar date of a captured check instant.
+ *
+ * checkedAt is an ISO instant (UTC); a register's "today" is the operator's
+ * local calendar date. Slicing the UTC string turns 00:00-08:00 in UTC+8 into
+ * yesterday, and would flag records dated today as future.
+ * @param isoInstant - ISO-8601 timestamp, normally from checkedAt.
+ * @returns local YYYY-MM-DD, falling back to the UTC prefix when unparseable.
+ */
+export function localDateOfInstant(isoInstant: string): string {
+  const date = new Date(isoInstant)
+  if (Number.isNaN(date.getTime())) return isoInstant.slice(0, 10)
+  const pad = (value: number): string => String(value).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+}
+
+function stampOf(wall: { date: string; time: string; hasTime: boolean }): string {
+  return wall.hasTime ? `${wall.date} ${wall.time}` : wall.date
+}
+
 /** `date` — the field must parse, and may be bounded by another field or a literal. */
 export function dateCheck(ctx: CheckContext): void {
   const field = str(ctx.params, 'field')
@@ -21,7 +41,7 @@ export function dateCheck(ctx: CheckContext): void {
     ctx.skip(`材料没有「${field}」列，本条不适用`)
     return
   }
-  const today = ctx.options.checkedAt.slice(0, 10)
+  const today = localDateOfInstant(ctx.options.checkedAt)
   for (const row of ctx.input.rows) {
     const raw = (valueOf(ctx.input, row, field) ?? '').trim()
     if (raw === '') continue
@@ -49,13 +69,18 @@ export function dateCheck(ctx: CheckContext): void {
           '用于比较的日期应可解析',
           '核对日期写法',
         )
-      } else if (parsed.date < lower.date) {
-        ctx.add(
-          locatorOf(row.row, field),
-          `第 ${row.row} 行「${field}」为 ${parsed.date}，早于 ${notBeforeField !== '' ? `「${notBeforeField}」的 ` : ''}${lower.date}`,
-          `「${field}」不应早于 ${lower.date}`,
-          str(ctx.params, 'fix', '核对两个日期的填写；本条只比较先后'),
-        )
+      } else {
+        const beforeLower =
+          parsed.date < lower.date ||
+          (parsed.date === lower.date && parsed.hasTime && lower.hasTime && parsed.minutes < lower.minutes)
+        if (beforeLower) {
+          ctx.add(
+            locatorOf(row.row, field),
+            `第 ${row.row} 行「${field}」为 ${stampOf(parsed)}，早于 ${notBeforeField !== '' ? `「${notBeforeField}」的 ` : ''}${stampOf(lower)}`,
+            `「${field}」不应早于 ${stampOf(lower)}`,
+            str(ctx.params, 'fix', '核对两个日期的填写；本条只比较先后'),
+          )
+        }
       }
     }
     if (upperRaw === '') continue
@@ -69,11 +94,14 @@ export function dateCheck(ctx: CheckContext): void {
       )
       continue
     }
-    if (parsed.date <= upper.date) continue
+    const afterUpper =
+      parsed.date > upper.date ||
+      (parsed.date === upper.date && parsed.hasTime && upper.hasTime && parsed.minutes > upper.minutes)
+    if (!afterUpper) continue
     ctx.add(
       locatorOf(row.row, field),
-      `第 ${row.row} 行「${field}」为 ${parsed.date}，晚于 ${notAfterField !== '' ? `「${notAfterField}」的 ` : ''}${upper.date}`,
-      `「${field}」不应晚于 ${upper.date}`,
+      `第 ${row.row} 行「${field}」为 ${stampOf(parsed)}，晚于 ${notAfterField !== '' ? `「${notAfterField}」的 ` : ''}${stampOf(upper)}`,
+      `「${field}」不应晚于 ${stampOf(upper)}`,
       str(ctx.params, 'fix', '核对两个日期的填写；本条只比较先后'),
     )
   }
@@ -90,7 +118,7 @@ export function noFutureDate(ctx: CheckContext): void {
     ctx.skip(`材料没有「${field}」列，本条不适用`)
     return
   }
-  const today = ctx.options.checkedAt.slice(0, 10)
+  const today = localDateOfInstant(ctx.options.checkedAt)
   for (const row of ctx.input.rows) {
     const raw = (valueOf(ctx.input, row, field) ?? '').trim()
     if (raw === '') continue
@@ -130,7 +158,7 @@ export function dataAge(ctx: CheckContext): void {
     ctx.skip(`材料没有「${field}」列，本条不适用`)
     return
   }
-  const today = ctx.options.checkedAt.slice(0, 10)
+  const today = localDateOfInstant(ctx.options.checkedAt)
   for (const row of ctx.input.rows) {
     const raw = (valueOf(ctx.input, row, field) ?? '').trim()
     if (raw === '') continue

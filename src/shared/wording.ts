@@ -72,3 +72,19 @@ export function findForbiddenWording(text: string): string[] {
   }
   return hits
 }
+
+/**
+ * Enforce the wording guard on the plugin-authored part of a report view.
+ *
+ * User-supplied material and its file target are deliberately not passed here:
+ * a register may itself contain a word from the lexicon ("不合格" as a recorded
+ * status, for example), and rejecting the report would make the tool unusable.
+ * @param text - plugin-authored report text (labels, expected/fix/basis, skip reasons).
+ * @throws Error naming every forbidden phrase found.
+ */
+export function assertReportWording(text: string): void {
+  const hits = findForbiddenWording(text)
+  if (hits.length > 0) {
+    throw new Error(`buildView: forbidden adjudicating wording in output: ${hits.join(', ')}`)
+  }
+}

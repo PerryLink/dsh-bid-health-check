@@ -11,8 +11,10 @@
 
 import { describe, expect, it } from 'vitest'
 import { loadRuleset } from '../src/shared/ruleset.ts'
-import { runTableCheck } from '../src/shared/rows.ts'
-import type { Issue } from '../src/shared/report.ts'
+import { numberOf, runTableCheck } from '../src/shared/rows.ts'
+import { localDateOfInstant } from '../src/shared/rows-dates.ts'
+import { buildView } from '../src/view.ts'
+import type { Issue, Report } from '../src/shared/report.ts'
 import type { Ruleset } from '../src/shared/rules.ts'
 import type { Row, TableInput } from '../src/shared/rows.ts'
 
@@ -47,17 +49,26 @@ function probe(checkLines: readonly string[]): Ruleset {
   return loadRuleset(yaml)
 }
 
-function run(checkLines: readonly string[], rows: readonly Row[], columns: readonly string[]): Issue[] {
+function run(
+  checkLines: readonly string[],
+  rows: readonly Row[],
+  columns: readonly string[],
+  checkedAt = '2026-10-07T00:00:00.000Z',
+  headerOverrides: Record<string, string> = {},
+): Issue[] {
   const ruleset = probe(checkLines)
   // The column-level guard reads the header as well as the rows, so the header must carry the
   // field names — otherwise every check reports itself as skipped and the test passes vacuously.
   // Mark them with an empty string, not a placeholder: `valueOf` falls back to the header, so a
   // placeholder value would shadow the row's actual value and silently invert the assertion.
-  const header = Object.fromEntries(columns.map((column: string) => [column, ''])) as Record<string, string>
+  const header = {
+    ...Object.fromEntries(columns.map((column: string) => [column, ''])),
+    ...headerOverrides,
+  } as Record<string, string>
   const input: TableInput = { target: 'probe', header, columns: [...columns], rows: [...rows], warnings: [] }
   const report = runTableCheck(input, ruleset, {
     plugin: 'boundary-probe',
-    checkedAt: '2026-10-07T00:00:00.000Z',
+    checkedAt,
     disabledRules: [],
     onlyRules: [],
   })
@@ -95,6 +106,111 @@ describe('boundary semantics', () => {
   // A per-group maximum is deliberately *not* asserted here: the `countPerGroup` check supports
   // `minRows`, not `max`. The per-day ceiling in `dsh-site-log-check` comes from a different
   // check kind, so pinning a behaviour that does not exist would be a false guarantee.
+})
+
+describe('shared engine regressions', () => {
+  it('compares the time of day when both date-check endpoints carry a time', () => {
+    const check = ['kind: date', 'field: start', 'notAfterField: end']
+    const reversed = [{ row: 1, fields: { start: '2026-03-10 23:30', end: '2026-03-10 01:30' } }]
+    expect(run(check, reversed, ['start', 'end'])).toHaveLength(1)
+    const ordered = [{ row: 1, fields: { start: '2026-03-10 08:00', end: '2026-03-10 09:00' } }]
+    expect(run(check, ordered, ['start', 'end'])).toHaveLength(0)
+  })
+
+  it('parses scientific notation and rejects labelled or embedded digits', () => {
+    expect(numberOf('1.2×10-3')).toBeCloseTo(0.0012, 12)
+    expect(numberOf('1.2x10^-3')).toBeCloseTo(0.0012, 12)
+    expect(numberOf('1.2E-3')).toBeCloseTo(0.0012, 12)
+    expect(numberOf('见附件3')).toBeUndefined()
+    expect(numberOf('2026-03-15')).toBeUndefined()
+    expect(numberOf('1200万元')).toBe(1200)
+    expect(numberOf('50%')).toBe(50)
+  })
+
+  it('does not let a header value satisfy a row-level conditional requirement', () => {
+    const check = ['kind: conditionalPresence', 'conditionField: flag', 'requiredFields: [due]', 'conditionValues: [是]']
+    const rows = [{ row: 1, fields: { flag: '是' } }]
+    expect(run(check, rows, ['flag', 'due'], undefined, { due: '2026-01-01' })).toHaveLength(1)
+    const filledRows = [{ row: 1, fields: { flag: '是', due: '2026-01-02' } }]
+    expect(run(check, filledRows, ['flag', 'due'], undefined, { due: '2026-01-01' })).toHaveLength(0)
+  })
+
+  it('supports composite uniqueness through secondaryField', () => {
+    const check = ['kind: unique', 'field: code', 'secondaryField: kind']
+    const different = [
+      { row: 1, fields: { code: 'A', kind: 'x' } },
+      { row: 2, fields: { code: 'A', kind: 'y' } },
+    ]
+    expect(run(check, different, ['code', 'kind'])).toHaveLength(0)
+    const duplicate = [
+      { row: 1, fields: { code: 'A', kind: 'x' } },
+      { row: 2, fields: { code: 'A', kind: 'x' } },
+    ]
+    expect(run(check, duplicate, ['code', 'kind'])).toHaveLength(1)
+  })
+
+  it('compares calendar months and years without fixed-day approximations', () => {
+    const months = ['kind: dateGap', 'earlierField: from', 'laterField: to', 'minMonths: 6']
+    const exact = [{ row: 1, fields: { from: '2026-01-01', to: '2026-07-01' } }]
+    expect(run(months, exact, ['from', 'to'])).toHaveLength(0)
+    const short = [{ row: 1, fields: { from: '2026-01-01', to: '2026-06-30' } }]
+    expect(run(months, short, ['from', 'to'])).toHaveLength(1)
+    const years = ['kind: dateGap', 'earlierField: from', 'laterField: to', 'minYears: 3']
+    const shortYear = [{ row: 1, fields: { from: '2024-01-01', to: '2026-12-31' } }]
+    expect(run(years, shortYear, ['from', 'to'])).toHaveLength(1)
+    const exactYear = [{ row: 1, fields: { from: '2024-01-01', to: '2027-01-01' } }]
+    expect(run(years, exactYear, ['from', 'to'])).toHaveLength(0)
+  })
+
+  it('uses the local calendar date of the check instant, not the UTC date', () => {
+    const previous = process.env.TZ
+    process.env.TZ = 'Asia/Shanghai'
+    try {
+      expect(localDateOfInstant('2026-03-14T16:30:00.000Z')).toBe('2026-03-15')
+      const check = ['kind: noFutureDate', 'field: text']
+      expect(
+        run(check, [{ row: 1, fields: { text: '2026-03-15' } }], ['text'], '2026-03-14T16:30:00.000Z'),
+      ).toHaveLength(0)
+    } finally {
+      if (previous === undefined) delete process.env.TZ
+      else process.env.TZ = previous
+    }
+  })
+})
+
+describe('wording guard in the real view path', () => {
+  const baseReport = {
+    plugin: 'probe',
+    target: '/tmp/违规材料.pdf',
+    checkedAt: '2026-10-07T00:00:00.000Z',
+    rulesetVersion: '1',
+    summary: { error: 0, warn: 1, info: 0 },
+    skipped: [],
+    issues: [
+      {
+        id: 'probe.R-1.00000000',
+        ruleId: 'R-1',
+        severity: 'warn' as const,
+        locator: { row: 1 },
+        found: '违规材料',
+        expected: '应核对',
+        basis: '《示例》第一条：「原文」',
+        fix: '核对',
+      },
+    ],
+  } satisfies Report
+
+  it('does not reject user material that contains a forbidden word', () => {
+    expect(() => buildView(baseReport)).not.toThrow()
+  })
+
+  it('rejects forbidden adjudicating wording authored by the plugin', () => {
+    const bad: Report = {
+      ...baseReport,
+      issues: [{ ...baseReport.issues[0]!, expected: '该材料构成违规' }],
+    }
+    expect(() => buildView(bad)).toThrow(/forbidden adjudicating wording/)
+  })
 })
 
 describe('threshold semantics: 「达到」 means inclusive', () => {

@@ -204,7 +204,9 @@ export function conditionalPresence(ctx: CheckContext): void {
     return
   }
   for (const row of triggered) {
-    const missing = required.filter((field) => !filled(valueOf(ctx.input, row, field)))
+    // A row-level condition requires the row itself to carry the field; a value
+    // that exists only in the material header cannot stand in for every row.
+    const missing = required.filter((field) => !filled(row.fields[field]))
     if (missing.length === 0) continue
     ctx.add(
       locatorOf(row.row, conditionField),

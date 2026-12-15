@@ -261,19 +261,20 @@ export function formula(ctx: CheckContext): void {
     ctx.skip('规则库配置的 expression 不完整：op 应为 divide/product/sum/subtract/percent，且需给出 fields')
     return
   }
-  const usable = ctx.input.rows.filter(
-    (row) =>
-      filled(valueOf(ctx.input, row, resultField)) &&
-      fields.every((field) => filled(valueOf(ctx.input, row, field))),
-  )
-  if (usable.length === 0) {
-    ctx.skip(`材料没有同时填写「${resultField}」与 ${fields.join('、')} 的行，无法核对表达式`)
-    return
-  }
   // Rows usually carry the detail lines and the header carries the aggregate, so a
   // factor stated only in the header would otherwise never enter the arithmetic.
   // Comparing the header's own figures is therefore a legitimate second case.
-  const headerUsable = fields.every((field) => filled(ctx.input.header[field]))
+  // A row only counts when it contributes at least one of the expression's own
+  // cells: otherwise every empty row would re-check the same header values and
+  // report the same header finding once per row.
+  const usable = ctx.input.rows.filter(
+    (row) =>
+      (filled(row.fields[resultField]) || fields.some((field) => filled(row.fields[field]))) &&
+      filled(valueOf(ctx.input, row, resultField)) &&
+      fields.every((field) => filled(valueOf(ctx.input, row, field))),
+  )
+  const headerUsable =
+    filled(ctx.input.header[resultField]) && fields.every((field) => filled(ctx.input.header[field]))
   if (usable.length === 0 && !headerUsable) {
     ctx.skip(`材料没有同时填写「${resultField}」与 ${fields.join('、')} 的行，无法核对表达式`)
     return
@@ -334,7 +335,7 @@ export function formula(ctx: CheckContext): void {
   // are what there is to check. Run it only when no row could be checked, so a register
   // with a detail breakdown is never reported twice.
   if (usable.length > 0 || !headerUsable) return
-  const headerDeclared = numberOf(valueOf(ctx.input, {} as Row, resultField)) ?? numberOf(ctx.input.header[resultField])
+  const headerDeclared = numberOf(ctx.input.header[resultField])
   const headerValues = fields.map((field) => numberOf(ctx.input.header[field]))
   if (headerDeclared === undefined || headerValues.some((value) => value === undefined)) {
     ctx.skip(`材料表头的「${resultField}」或 ${fields.join('、')} 无法解析为数值，无法核对表达式`)

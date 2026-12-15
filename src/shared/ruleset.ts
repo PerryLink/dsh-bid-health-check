@@ -107,8 +107,13 @@ export function loadRuleset(source: string): Ruleset {
     throw new YamlSubsetError('ruleset: "rules" must be a non-empty sequence')
   }
   const rules = rulesRaw.map((entry, index) => parseRule(entry, index))
+  const crossRaw = root.crossRules
+  if (crossRaw !== undefined && crossRaw !== null && !Array.isArray(crossRaw)) {
+    throw new YamlSubsetError('ruleset: "crossRules" must be a sequence')
+  }
+  const crossRules = Array.isArray(crossRaw) ? crossRaw.map((entry, index) => parseRule(entry, index)) : []
   const seen = new Set<string>()
-  for (const rule of rules) {
+  for (const rule of [...rules, ...crossRules]) {
     if (seen.has(rule.id)) throw new YamlSubsetError(`ruleset: duplicate rule id "${rule.id}"`)
     seen.add(rule.id)
   }
@@ -116,12 +121,12 @@ export function loadRuleset(source: string): Ruleset {
   for (const id of disabled) {
     if (!seen.has(id)) throw new YamlSubsetError(`ruleset.disabled: unknown rule id "${id}"`)
   }
-  return { version, plugin, rules, disabled }
+  return { version, plugin, rules, disabled, ...(crossRules.length > 0 ? { crossRules } : {}) }
 }
 
 /** Look up one rule by id, throwing when the pack does not declare it. */
 export function ruleById(ruleset: Ruleset, id: string): Rule {
-  const rule = ruleset.rules.find((entry) => entry.id === id)
+  const rule = [...ruleset.rules, ...(ruleset.crossRules ?? [])].find((entry) => entry.id === id)
   if (rule === undefined) throw new YamlSubsetError(`ruleset: rule "${id}" is not declared`)
   return rule
 }
