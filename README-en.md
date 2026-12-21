@@ -8,7 +8,7 @@
 
 # dsh-bid-health-check
 
-Current version `0.1.15`.
+Current version `0.1.16`.
 
 **Match a bid back to its requirements, item by item — what looks answered, what is weak, and what could not be located, in one pass.**
 
