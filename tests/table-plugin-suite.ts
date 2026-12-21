@@ -391,7 +391,7 @@ export function describeTablePlugin(suite: TablePluginSuite): void {
       expect(patchText).toMatch(/^-\s*insert:/m)
       const ids = [...patchText.matchAll(/^[ \t]*-?[ \t]*id:[ \t]*(\S+)/gm)].map((m) => m[1])
       const names = [...patchText.matchAll(/^[ \t]*-?[ \t]*name:[ \t]*(\S+)/gm)].map((m) => m[1])
-      expect(ids, 'exactly one row id').toEqual([suite.name])
+      expect(ids, 'exactly one row id').toEqual([`perrylink-${suite.name}`])
       expect(names, 'the row must resolve this package').toContain(suite.name)
     })
 
