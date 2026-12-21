@@ -2,7 +2,7 @@
 
 ## The package is not found or refuses to install
 
-- This checker targets DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` and Node `^22.19.0 || >=24.0.0`.
+- This checker targets DSH `>=0.2.1-0 <0.4.0-0 || >=0.2.3-0 <0.4.0-0` and Node `>=24.9.0 <25`.
 - Install it through the profile closure: `dsh plugin --profile <name> add dsh-bid-health-check`.
 - If npm reports a peer conflict, check the host line first; do not force-install an older DSH core.
 
