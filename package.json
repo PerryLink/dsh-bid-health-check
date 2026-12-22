@@ -1,6 +1,6 @@
 {
   "name": "dsh-bid-health-check",
-  "version": "0.1.16",
+  "version": "0.1.17",
   "description": "读取 RequirementsPack 与投标文件 .docx，按词面定位逐条标注有响应、弱匹配与未定位条款。",
   "type": "module",
   "main": "lib/index.mjs",
