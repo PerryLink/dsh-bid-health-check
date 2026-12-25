@@ -71,7 +71,7 @@ Consulte [docs/configuration.md](docs/configuration.md) para limiares de corresp
 ## Compatibilidade
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node.js `>=24.9.0 <25` · Correspondência lexical offline somente leitura
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node.js `>=24.9.0 <25` · Correspondência lexical offline somente leitura
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
