@@ -20,6 +20,13 @@ Read a `RequirementsPack` and a bid `.docx` file to locate likely responses, wea
 dsh plugin --profile <name> add dsh-bid-health-check
 ```
 
+### Try this first after install
+
+> 用自带样例跑一次投标响应定位，告诉我多少条要求定位到了、多少条可疑、多少条定位不到。
+
+*(Bundled sample: `samples/quickstart/input/bid-sample.docx`)*
+
+
 ### 2. Run with the bundled sample
 
 Ask DeepSeek Harness in chat:
