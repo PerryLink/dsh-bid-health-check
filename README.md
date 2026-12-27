@@ -8,6 +8,11 @@
 
 ![dsh-bid-health-check 工具卡片](docs/assets/dsh-bid-health-check-tool-card-2026-12-13.png)
 
+
+### 装完后第一句试试
+
+> 用自带样例跑一次投标响应定位，告诉我多少条要求定位到了、多少条可疑、多少条定位不到。
+
 ## 简介
 
 `dsh-bid-health-check` 是面向投标专员与标书编制人员的 DeepSeek Harness（DSH）纯本地投标响应定位插件。它接收由 `dsh-tender-requirements` 生成的要求清单（`RequirementsPack`）和投标文件 `.docx`，通过 `dsh-table-ingest` 读取正文段落并执行确定性词面重合度量，帮助团队在封标前快速筛查“哪些要求已有响应段落、哪些仅弱匹配、哪些当前段落中定位不到”，并明确区分“定位不到”与“未写”。
@@ -35,6 +40,11 @@ node samples/quickstart/run.mjs --check
 插件将读取 `samples/quickstart/input/bid-sample.docx` 与 `samples/quickstart/input/pack.json`，输出 `responded`、`weak`、`not-located` 与 `blockedByPack` 统计结果。
 
 ![dsh-bid-health-check 快速上手示例](docs/assets/quickstart.png)
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -71,7 +81,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 纯本地只读词面定位
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · 纯本地只读词面定位
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

@@ -22,6 +22,7 @@ export const TOOL_NAME = 'bid_health_check'
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
+  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
@@ -60,16 +61,20 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
+        const signal =
+          fiberSignal && typeof AbortSignal.any === 'function'
+            ? AbortSignal.any([fiberSignal, exec.signal])
+            : exec.signal
         if (args.pack === undefined || args.pack.trim() === '') throw new Error('必须提供 pack（RequirementsPack 路径）')
         if (args.file === undefined || args.file.trim() === '') throw new Error('必须提供 file（投标文件 .docx）')
         const packPath = resolve(args.pack)
         const bidPath = resolve(args.file)
-        exec.signal.throwIfAborted()
+        signal.throwIfAborted()
 
-        const packText = await readFile(packPath, 'utf8')
+        const packText = await readFile(packPath, { encoding: 'utf8', signal })
         const pack = packText.trimStart().startsWith('{') ? readPack(packText) : readPackYaml(packText)
-        const buffer = await readFile(bidPath)
-        exec.signal.throwIfAborted()
+        const buffer = await readFile(bidPath, { signal })
+        signal.throwIfAborted()
 
         const paragraphs = ingestDocx(buffer, bidPath).paragraphs
         const result = check(pack.requirements, paragraphs)
