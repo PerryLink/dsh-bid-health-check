@@ -78,7 +78,7 @@ See [docs/configuration.md](docs/configuration.md) for matching thresholds, stat
 ## Compatibility
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25` · Offline read-only lexical matcher
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` · Offline read-only lexical matcher
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
