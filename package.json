@@ -111,7 +111,8 @@
     "vitest": "^3.2.7",
     "@deepseek-ai/dsh-working-directory": "0.4.0-alpha.1",
     "tsdown": "^0.23.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "@perrylink/dsh-core": "^0.1.0"
   },
   "dependencies": {
     "dsh-table-ingest": "^0.2.1"
