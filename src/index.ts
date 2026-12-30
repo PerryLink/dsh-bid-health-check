@@ -22,7 +22,9 @@ export const TOOL_NAME = 'bid_health_check'
  * @param config - validated configuration.
  */
 export function apply(ctx: Context, config: ConfigShape): () => void {
-  const fiberSignal = (ctx as { fiber?: { signal?: AbortSignal } }).fiber?.signal
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  const fiberSignal = fiber?.signal
+  if (fiber?.isDisposed || fiberSignal?.aborted) return () => {}
   return ctx.tools.register(
     defineTool({
       name: TOOL_NAME,
@@ -61,31 +63,44 @@ export function apply(ctx: Context, config: ConfigShape): () => void {
       timeoutMs: config.timeoutMs,
       isConcurrencySafe: () => true,
       async execute(args, exec) {
-        const signal =
-          fiberSignal && typeof AbortSignal.any === 'function'
-            ? AbortSignal.any([fiberSignal, exec.signal])
-            : exec.signal
-        if (args.pack === undefined || args.pack.trim() === '') throw new Error('必须提供 pack（RequirementsPack 路径）')
-        if (args.file === undefined || args.file.trim() === '') throw new Error('必须提供 file（投标文件 .docx）')
-        const packPath = resolve(args.pack)
-        const bidPath = resolve(args.file)
-        signal.throwIfAborted()
+        const scoped = fiberSignal ? new AbortController() : undefined
+        const onFiberAbort = scoped ? () => scoped.abort(fiberSignal?.reason) : undefined
+        const onExecAbort = scoped ? () => scoped.abort(exec.signal.reason) : undefined
+        if (scoped && fiberSignal && onFiberAbort && onExecAbort) {
+          if (fiberSignal.aborted) scoped.abort(fiberSignal.reason)
+          else if (exec.signal.aborted) scoped.abort(exec.signal.reason)
+          else {
+            fiberSignal.addEventListener('abort', onFiberAbort, { once: true })
+            exec.signal.addEventListener('abort', onExecAbort, { once: true })
+          }
+        }
+        const signal = scoped ? scoped.signal : exec.signal
+        try {
+          if (args.pack === undefined || args.pack.trim() === '') throw new Error('必须提供 pack（RequirementsPack 路径）')
+          if (args.file === undefined || args.file.trim() === '') throw new Error('必须提供 file（投标文件 .docx）')
+          const packPath = resolve(args.pack)
+          const bidPath = resolve(args.file)
+          signal.throwIfAborted()
 
-        const packText = await readFile(packPath, { encoding: 'utf8', signal })
-        const pack = packText.trimStart().startsWith('{') ? readPack(packText) : readPackYaml(packText)
-        const buffer = await readFile(bidPath, { signal })
-        signal.throwIfAborted()
+          const packText = await readFile(packPath, { encoding: 'utf8', signal })
+          const pack = packText.trimStart().startsWith('{') ? readPack(packText) : readPackYaml(packText)
+          const buffer = await readFile(bidPath, { signal })
+          signal.throwIfAborted()
 
-        const paragraphs = ingestDocx(buffer, bidPath).paragraphs
-        const result = check(pack.requirements, paragraphs)
-        return {
-          plugin: name,
-          target: bidPath,
-          pack: packPath,
-          summary: result.summary,
-          blockedByPack: result.blockedByPack,
-          markdown: renderMarkdown(result, packPath, bidPath),
-          resultJson: JSON.stringify(resultJson(result)),
+          const paragraphs = ingestDocx(buffer, bidPath).paragraphs
+          const result = check(pack.requirements, paragraphs)
+          return {
+            plugin: name,
+            target: bidPath,
+            pack: packPath,
+            summary: result.summary,
+            blockedByPack: result.blockedByPack,
+            markdown: renderMarkdown(result, packPath, bidPath),
+            resultJson: JSON.stringify(resultJson(result)),
+          }
+        } finally {
+          if (onFiberAbort) fiberSignal?.removeEventListener('abort', onFiberAbort)
+          if (onExecAbort) exec.signal.removeEventListener('abort', onExecAbort)
         }
       },
     }),

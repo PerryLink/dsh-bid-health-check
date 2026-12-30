@@ -81,7 +81,7 @@ node samples/quickstart/run.mjs --check
 ## 兼容性
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node.js `>=24.9.0 <25 || >=26.13.1` · 纯本地只读词面定位
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`（已适配 `0.4.1-alpha.1` PTC 默认模式） · Node.js `^24.22.3 || >=26.13.1` · 纯本地只读词面定位
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -121,3 +121,4 @@ pnpm run check
 本仓库采用 [Apache-2.0](LICENSE) 许可证开源。
 
 <!-- automd:footer -->
+<!-- /automd:footer -->
