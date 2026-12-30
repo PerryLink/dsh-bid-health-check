@@ -12,4 +12,7 @@ export default defineConfig({
   clean: true,
   sourcemap: false,
   outDir: 'lib',
+  deps: {
+    neverBundle: [/^@perrylink\/dsh-core(?:\/|$)/],
+  },
 })
